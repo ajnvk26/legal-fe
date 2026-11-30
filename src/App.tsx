@@ -31,8 +31,10 @@ import { LegalOpinionDetail } from './features/legal-opinion/LegalOpinionDetail'
 import { ActivityLogPage } from './features/activity/ActivityLogPage'
 import { ExternalRegulationsPage } from './features/regulations/ExternalRegulationsPage'
 import { getExternalRegulations, type ExternalRegulation } from './features/regulations/external-regulations-api'
+import { RolesPermissionsPage } from './features/roles/RolesPermissionsPage'
+import { getRolesPermissions, type Permission, type Role } from './features/roles/roles-permissions-api'
 
-type Page = 'Calendar' | 'Dashboard' | 'Proyek' | 'Non-Proyek' | 'Legal Opinion' | 'Perizinan dan Legalitas' | 'SK' | 'Regulasi / SK' | 'Regulasi Eksternal' | 'Master Regulasi / SK' | 'Template Kontrak' | 'Kategori Kontrak' | 'Kategori LO' | 'Log Activity'
+type Page = 'Calendar' | 'Dashboard' | 'Proyek' | 'Non-Proyek' | 'Legal Opinion' | 'Perizinan dan Legalitas' | 'SK' | 'Regulasi / SK' | 'Regulasi Eksternal' | 'Master Regulasi / SK' | 'Template Kontrak' | 'Kategori Kontrak' | 'Kategori LO' | 'Log Activity' | 'Role & Permission'
 
 const navigation: { label: Page; icon: string }[] = [
   { label: 'Calendar', icon: 'C' },
@@ -87,11 +89,11 @@ function App() {
   const selectedNonProject = nonProjectContracts.find(contract => contract.id === nonProjectId)
   const legalOpinionId = location.pathname.split('/')[2]
   const permitId = location.pathname.split('/')[2]
-  const active = isCalendarRoute ? 'Calendar' : isExternalRegulationRoute ? 'Regulasi Eksternal' : isRegulationRoute ? 'Regulasi / SK' : isProjectRoute ? 'Proyek' : isNonProjectRoute ? 'Non-Proyek' : isPermitRoute ? 'Perizinan dan Legalitas' : isLegalOpinionRoute ? 'Legal Opinion' : isMasterRoute ? (location.pathname.includes('log-activity') ? 'Log Activity' : location.pathname.includes('kategori-lo') ? 'Kategori LO' : location.pathname.includes('kategori-kontrak') ? 'Kategori Kontrak' : location.pathname.includes('regulasi-sk') ? 'Master Regulasi / SK' : 'Template Kontrak') : activePage
+  const active = isCalendarRoute ? 'Calendar' : isExternalRegulationRoute ? 'Regulasi Eksternal' : isRegulationRoute ? 'Regulasi / SK' : isProjectRoute ? 'Proyek' : isNonProjectRoute ? 'Non-Proyek' : isPermitRoute ? 'Perizinan dan Legalitas' : isLegalOpinionRoute ? 'Legal Opinion' : isMasterRoute ? (location.pathname.includes('log-activity') ? 'Log Activity' : location.pathname.includes('role-permission') ? 'Role & Permission' : location.pathname.includes('kategori-lo') ? 'Kategori LO' : location.pathname.includes('kategori-kontrak') ? 'Kategori Kontrak' : location.pathname.includes('regulasi-sk') ? 'Master Regulasi / SK' : 'Template Kontrak') : activePage
   function setActive(page: Page) {
     setActivePage(page)
     if (page === 'SK') { navigate('/sk'); return }
-    navigate(page === 'Calendar' ? '/calendar' : page === 'Regulasi Eksternal' ? '/regulasi-eksternal' : page === 'Regulasi / SK' ? '/regulasi-sk' : page === 'Proyek' ? '/kontrak/proyek' : page === 'Non-Proyek' ? '/kontrak/non-proyek' : page === 'Perizinan dan Legalitas' ? '/perizinan' : page === 'Legal Opinion' ? '/legal-opinion' : page === 'Kategori LO' ? '/master/kategori-lo' : page === 'Kategori Kontrak' ? '/master/kategori-kontrak' : page === 'Master Regulasi / SK' ? '/master/regulasi-sk' : page === 'Log Activity' ? '/master/log-activity' : page === 'Template Kontrak' ? '/master/template-kontrak' : '/')
+    navigate(page === 'Calendar' ? '/calendar' : page === 'Regulasi Eksternal' ? '/regulasi-eksternal' : page === 'Regulasi / SK' ? '/regulasi-sk' : page === 'Proyek' ? '/kontrak/proyek' : page === 'Non-Proyek' ? '/kontrak/non-proyek' : page === 'Perizinan dan Legalitas' ? '/perizinan' : page === 'Legal Opinion' ? '/legal-opinion' : page === 'Kategori LO' ? '/master/kategori-lo' : page === 'Kategori Kontrak' ? '/master/kategori-kontrak' : page === 'Master Regulasi / SK' ? '/master/regulasi-sk' : page === 'Log Activity' ? '/master/log-activity' : page === 'Role & Permission' ? '/master/role-permission' : page === 'Template Kontrak' ? '/master/template-kontrak' : '/')
   }
   const [contractsExpanded, setContractsExpanded] = useState(true)
   const [masterExpanded, setMasterExpanded] = useState(true)
@@ -108,11 +110,14 @@ function App() {
   const [regulationLoading, setRegulationLoading] = useState(true)
   const [externalRegulations, setExternalRegulations] = useState<ExternalRegulation[]>([])
   const [externalRegulationLoading, setExternalRegulationLoading] = useState(true)
+  const [roles, setRoles] = useState<Role[]>([]); const [permissions, setPermissions] = useState<Permission[]>([]); const [rolesLoading, setRolesLoading] = useState(true)
   useEffect(() => { void getLegalOpinionCategories().then(setLegalOpinionCategories).catch(error => showAppGrowl(error instanceof Error ? error.message : 'Kategori LO gagal dimuat.', 'error')).finally(() => setCategoryLoading(false)) }, [])
   useEffect(() => { void getLegalOpinionsPage(legalOpinionQuery).then(result => { setLegalOpinionTransactions(result.data); setLegalOpinionTotal(result.meta.total) }).catch(error => showAppGrowl(error instanceof Error ? error.message : 'Legal opinion gagal dimuat.', 'error')) }, [legalOpinionQuery])
   useEffect(() => { void getRegulations().then(setRegulations).catch(error => showAppGrowl(error instanceof Error ? error.message : 'Regulasi / SK gagal dimuat.', 'error')).finally(() => setRegulationLoading(false)) }, [])
   useEffect(() => { void getCompanySKs().then(setCompanySKs).catch(error => showAppGrowl(error instanceof Error ? error.message : 'SK gagal dimuat.', 'error')) }, [])
   useEffect(() => { void getExternalRegulations().then(setExternalRegulations).catch(() => showAppGrowl('Sumber data eksternal gagal diproses.', 'error')).finally(() => setExternalRegulationLoading(false)) }, [])
+  const loadRolesPermissions = async () => { try { const result = await getRolesPermissions(); setRoles(result.roles); setPermissions(result.permissions) } catch (error) { showAppGrowl(error instanceof Error ? error.message : 'Role dan permission gagal dimuat.', 'error') } finally { setRolesLoading(false) } }
+  useEffect(() => { void loadRolesPermissions() }, [])
   const [requestModalOpen, setRequestModalOpen] = useState(false)
   const [requestSuccess, setRequestSuccess] = useState(false)
   const [permitFilter, setPermitFilter] = useState<'all' | '180' | '90' | 'overdue'>('all')
@@ -122,7 +127,7 @@ function App() {
   const permitForDetail = permitRows.find(permit => permit.id === permitId)
   const [permitDocumentModalOpen, setPermitDocumentModalOpen] = useState(false)
   const isContractPage = active === 'Proyek' || active === 'Non-Proyek'
-  const isMasterPage = active === 'Template Kontrak' || active === 'Kategori Kontrak' || active === 'Kategori LO' || active === 'Master Regulasi / SK' || active === 'Log Activity'
+  const isMasterPage = active === 'Template Kontrak' || active === 'Kategori Kontrak' || active === 'Kategori LO' || active === 'Master Regulasi / SK' || active === 'Log Activity' || active === 'Role & Permission'
   const selectedLegalOpinion = legalOpinionTransactions.find(opinion => opinion.id === legalOpinionId)
 
   return (
@@ -147,6 +152,7 @@ function App() {
             <button className={`subnav-item ${active === 'Kategori LO' ? 'selected' : ''}`} onClick={() => setActive('Kategori LO')} type="button"><span className="subnav-dot" />Kategori LO</button>
             <button className={`subnav-item ${active === 'Master Regulasi / SK' ? 'selected' : ''}`} onClick={() => setActive('Master Regulasi / SK')} type="button"><span className="subnav-dot" />Regulasi / SK</button>
             <button className={`subnav-item ${active === 'Log Activity' ? 'selected' : ''}`} onClick={() => setActive('Log Activity')} type="button"><span className="subnav-dot" />Log Activity</button>
+            <button className={`subnav-item ${active === 'Role & Permission' ? 'selected' : ''}`} onClick={() => setActive('Role & Permission')} type="button"><span className="subnav-dot" />Role &amp; Permission</button>
           </div>}
         </nav>
       </aside>
@@ -205,7 +211,7 @@ function App() {
             <PermitsTable data={permitRows.filter(permit => permitFilter === 'all' || (permitFilter === 'overdue' ? remainingDays(permit.end) < 0 : permitFilter === '90' ? remainingDays(permit.end) >= 0 && remainingDays(permit.end) <= 90 : remainingDays(permit.end) > 90 && remainingDays(permit.end) <= 180))} search={projectSearch} onSearchChange={setProjectSearch} onRowClick={permit => navigate(`/perizinan/${permit.id}`)} onRenew={permit => navigate(`/perizinan/${permit.id}`)} />
           </> : isMasterPage ? <>
             {active === 'Kategori LO' && <div className="page-title-row"><h1>Master</h1></div>}
-            {active === 'Log Activity' ? <ActivityLogPage /> : active === 'Kategori LO' ? categoryLoading ? <PageLoadingOverlay /> : <CategoryLOPage rows={legalOpinionCategories} onRowsChange={setLegalOpinionCategories} /> : active === 'Master Regulasi / SK' ? regulationLoading ? <PageLoadingOverlay /> : <RegulationPage rows={regulations} onRowsChange={setRegulations} /> : <div className="panel"><p className="subheading">{active === 'Template Kontrak' ? 'Belum ada template kontrak.' : 'Belum ada kategori kontrak.'}</p></div>}
+            {active === 'Log Activity' ? <ActivityLogPage /> : active === 'Role & Permission' ? rolesLoading ? <PageLoadingOverlay /> : <RolesPermissionsPage roles={roles} permissions={permissions} onChanged={loadRolesPermissions} /> : active === 'Kategori LO' ? categoryLoading ? <PageLoadingOverlay /> : <CategoryLOPage rows={legalOpinionCategories} onRowsChange={setLegalOpinionCategories} /> : active === 'Master Regulasi / SK' ? regulationLoading ? <PageLoadingOverlay /> : <RegulationPage rows={regulations} onRowsChange={setRegulations} /> : <div className="panel"><p className="subheading">{active === 'Template Kontrak' ? 'Belum ada template kontrak.' : 'Belum ada kategori kontrak.'}</p></div>}
           </> : <>
             <div className="greeting-row"><div><p className="eyebrow">LEGAL MANAGEMENT SYSTEM</p><h1>{greetingForCurrentTime()}, Tim Legal</h1></div><button className="primary-button" type="button">+ Buat Permintaan</button></div>
             <div className="metric-grid"><article className="metric-card"><div className="metric-top"><span>Total Kontrak Aktif</span><span className="metric-icon blue" /></div><strong>128</strong><div className="metric-note"><span className="trend">+12%</span> dari bulan lalu</div></article><article className="metric-card"><div className="metric-top"><span>Menunggu Review</span><span className="metric-icon amber" /></div><strong>14</strong><div className="metric-note">Perlu ditindaklanjuti</div></article><article className="metric-card"><div className="metric-top"><span>Legal Opinion</span><span className="metric-icon violet" /></div><strong>8</strong><div className="metric-note">3 permintaan baru</div></article><article className="metric-card"><div className="metric-top"><span>Izin Aktif</span><span className="metric-icon green" /></div><strong>36</strong><div className="metric-note"><span className="warning">2 segera berakhir</span></div></article></div>

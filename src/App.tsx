@@ -28,10 +28,11 @@ import { SKPage } from './features/sk/SKPage'
 import { getCompanySKs, type CompanySK } from './features/sk/sk-api'
 import { CalendarPage } from './features/calendar/CalendarPage'
 import { LegalOpinionDetail } from './features/legal-opinion/LegalOpinionDetail'
+import { ActivityLogPage } from './features/activity/ActivityLogPage'
 import { ExternalRegulationsPage } from './features/regulations/ExternalRegulationsPage'
 import { getExternalRegulations, type ExternalRegulation } from './features/regulations/external-regulations-api'
 
-type Page = 'Calendar' | 'Dashboard' | 'Proyek' | 'Non-Proyek' | 'Legal Opinion' | 'Perizinan dan Legalitas' | 'SK' | 'Regulasi / SK' | 'Regulasi Eksternal' | 'Master Regulasi / SK' | 'Template Kontrak' | 'Kategori Kontrak' | 'Kategori LO'
+type Page = 'Calendar' | 'Dashboard' | 'Proyek' | 'Non-Proyek' | 'Legal Opinion' | 'Perizinan dan Legalitas' | 'SK' | 'Regulasi / SK' | 'Regulasi Eksternal' | 'Master Regulasi / SK' | 'Template Kontrak' | 'Kategori Kontrak' | 'Kategori LO' | 'Log Activity'
 
 const navigation: { label: Page; icon: string }[] = [
   { label: 'Calendar', icon: 'C' },
@@ -86,11 +87,11 @@ function App() {
   const selectedNonProject = nonProjectContracts.find(contract => contract.id === nonProjectId)
   const legalOpinionId = location.pathname.split('/')[2]
   const permitId = location.pathname.split('/')[2]
-  const active = isCalendarRoute ? 'Calendar' : isExternalRegulationRoute ? 'Regulasi Eksternal' : isRegulationRoute ? 'Regulasi / SK' : isProjectRoute ? 'Proyek' : isNonProjectRoute ? 'Non-Proyek' : isPermitRoute ? 'Perizinan dan Legalitas' : isLegalOpinionRoute ? 'Legal Opinion' : isMasterRoute ? (location.pathname.includes('kategori-lo') ? 'Kategori LO' : location.pathname.includes('kategori-kontrak') ? 'Kategori Kontrak' : location.pathname.includes('regulasi-sk') ? 'Master Regulasi / SK' : 'Template Kontrak') : activePage
+  const active = isCalendarRoute ? 'Calendar' : isExternalRegulationRoute ? 'Regulasi Eksternal' : isRegulationRoute ? 'Regulasi / SK' : isProjectRoute ? 'Proyek' : isNonProjectRoute ? 'Non-Proyek' : isPermitRoute ? 'Perizinan dan Legalitas' : isLegalOpinionRoute ? 'Legal Opinion' : isMasterRoute ? (location.pathname.includes('log-activity') ? 'Log Activity' : location.pathname.includes('kategori-lo') ? 'Kategori LO' : location.pathname.includes('kategori-kontrak') ? 'Kategori Kontrak' : location.pathname.includes('regulasi-sk') ? 'Master Regulasi / SK' : 'Template Kontrak') : activePage
   function setActive(page: Page) {
     setActivePage(page)
     if (page === 'SK') { navigate('/sk'); return }
-    navigate(page === 'Calendar' ? '/calendar' : page === 'Regulasi Eksternal' ? '/regulasi-eksternal' : page === 'Regulasi / SK' ? '/regulasi-sk' : page === 'Proyek' ? '/kontrak/proyek' : page === 'Non-Proyek' ? '/kontrak/non-proyek' : page === 'Perizinan dan Legalitas' ? '/perizinan' : page === 'Legal Opinion' ? '/legal-opinion' : page === 'Kategori LO' ? '/master/kategori-lo' : page === 'Kategori Kontrak' ? '/master/kategori-kontrak' : page === 'Master Regulasi / SK' ? '/master/regulasi-sk' : page === 'Template Kontrak' ? '/master/template-kontrak' : '/')
+    navigate(page === 'Calendar' ? '/calendar' : page === 'Regulasi Eksternal' ? '/regulasi-eksternal' : page === 'Regulasi / SK' ? '/regulasi-sk' : page === 'Proyek' ? '/kontrak/proyek' : page === 'Non-Proyek' ? '/kontrak/non-proyek' : page === 'Perizinan dan Legalitas' ? '/perizinan' : page === 'Legal Opinion' ? '/legal-opinion' : page === 'Kategori LO' ? '/master/kategori-lo' : page === 'Kategori Kontrak' ? '/master/kategori-kontrak' : page === 'Master Regulasi / SK' ? '/master/regulasi-sk' : page === 'Log Activity' ? '/master/log-activity' : page === 'Template Kontrak' ? '/master/template-kontrak' : '/')
   }
   const [contractsExpanded, setContractsExpanded] = useState(true)
   const [masterExpanded, setMasterExpanded] = useState(true)
@@ -120,7 +121,7 @@ function App() {
   const permitForDetail = permitRows.find(permit => permit.id === permitId)
   const [permitDocumentModalOpen, setPermitDocumentModalOpen] = useState(false)
   const isContractPage = active === 'Proyek' || active === 'Non-Proyek'
-  const isMasterPage = active === 'Template Kontrak' || active === 'Kategori Kontrak' || active === 'Kategori LO' || active === 'Master Regulasi / SK'
+  const isMasterPage = active === 'Template Kontrak' || active === 'Kategori Kontrak' || active === 'Kategori LO' || active === 'Master Regulasi / SK' || active === 'Log Activity'
   const selectedLegalOpinion = legalOpinionTransactions.find(opinion => opinion.id === legalOpinionId)
 
   return (
@@ -144,6 +145,7 @@ function App() {
             <button className={`subnav-item ${active === 'Kategori Kontrak' ? 'selected' : ''}`} onClick={() => setActive('Kategori Kontrak')} type="button"><span className="subnav-dot" />Kategori Kontrak</button>
             <button className={`subnav-item ${active === 'Kategori LO' ? 'selected' : ''}`} onClick={() => setActive('Kategori LO')} type="button"><span className="subnav-dot" />Kategori LO</button>
             <button className={`subnav-item ${active === 'Master Regulasi / SK' ? 'selected' : ''}`} onClick={() => setActive('Master Regulasi / SK')} type="button"><span className="subnav-dot" />Regulasi / SK</button>
+            <button className={`subnav-item ${active === 'Log Activity' ? 'selected' : ''}`} onClick={() => setActive('Log Activity')} type="button"><span className="subnav-dot" />Log Activity</button>
           </div>}
         </nav>
       </aside>
@@ -202,7 +204,7 @@ function App() {
             <PermitsTable data={permitRows.filter(permit => permitFilter === 'all' || (permitFilter === 'overdue' ? remainingDays(permit.end) < 0 : permitFilter === '90' ? remainingDays(permit.end) >= 0 && remainingDays(permit.end) <= 90 : remainingDays(permit.end) > 90 && remainingDays(permit.end) <= 180))} search={projectSearch} onSearchChange={setProjectSearch} onRowClick={permit => navigate(`/perizinan/${permit.id}`)} onRenew={permit => navigate(`/perizinan/${permit.id}`)} />
           </> : isMasterPage ? <>
             {active === 'Kategori LO' && <div className="page-title-row"><h1>Master</h1></div>}
-            {active === 'Kategori LO' ? categoryLoading ? <PageLoadingOverlay /> : <CategoryLOPage rows={legalOpinionCategories} onRowsChange={setLegalOpinionCategories} /> : active === 'Master Regulasi / SK' ? regulationLoading ? <PageLoadingOverlay /> : <RegulationPage rows={regulations} onRowsChange={setRegulations} /> : <div className="panel"><p className="subheading">{active === 'Template Kontrak' ? 'Belum ada template kontrak.' : 'Belum ada kategori kontrak.'}</p></div>}
+            {active === 'Log Activity' ? <ActivityLogPage /> : active === 'Kategori LO' ? categoryLoading ? <PageLoadingOverlay /> : <CategoryLOPage rows={legalOpinionCategories} onRowsChange={setLegalOpinionCategories} /> : active === 'Master Regulasi / SK' ? regulationLoading ? <PageLoadingOverlay /> : <RegulationPage rows={regulations} onRowsChange={setRegulations} /> : <div className="panel"><p className="subheading">{active === 'Template Kontrak' ? 'Belum ada template kontrak.' : 'Belum ada kategori kontrak.'}</p></div>}
           </> : <>
             <div className="greeting-row"><div><p className="eyebrow">LEGAL MANAGEMENT SYSTEM</p><h1>{greetingForCurrentTime()}, Tim Legal <span>✦</span></h1></div><button className="primary-button" type="button">+ Buat Permintaan</button></div>
             <div className="metric-grid"><article className="metric-card"><div className="metric-top"><span>Total Kontrak Aktif</span><span className="metric-icon blue">□</span></div><strong>128</strong><div className="metric-note"><span className="trend">→ 12%</span> dari bulan lalu</div></article><article className="metric-card"><div className="metric-top"><span>Menunggu Review</span><span className="metric-icon amber">○</span></div><strong>14</strong><div className="metric-note">Perlu ditindaklanjuti</div></article><article className="metric-card"><div className="metric-top"><span>Legal Opinion</span><span className="metric-icon violet">§</span></div><strong>8</strong><div className="metric-note">3 permintaan baru</div></article><article className="metric-card"><div className="metric-top"><span>Izin Aktif</span><span className="metric-icon green">✓</span></div><strong>36</strong><div className="metric-note"><span className="warning">2 segera berakhir</span></div></article></div>

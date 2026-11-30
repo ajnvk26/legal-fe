@@ -11,6 +11,7 @@
 .table-actions{display:flex;gap:8px;justify-content:center}.table-action-button{border:1px solid #b8cbd3;border-radius:6px;padding:6px 9px;background:#fff;color:#174d62;font:600 12px 'DM Sans',sans-serif;cursor:pointer}.table-action-button:hover{background:#eaf2f4}.table-action-button.danger{border-color:#fecaca;color:#b91c1c}.table-action-button.danger:hover{background:#fef2f2}
 .sk-number-link{color:#2563eb;text-decoration:underline;text-underline-offset:2px;font-weight:600;cursor:pointer}
 .external-source-link{color:#2563eb;text-decoration:underline;text-underline-offset:2px;font-weight:600;white-space:nowrap}
+.regulation-sector-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.regulation-sector-filters button{border:1px solid #c8d7dd;border-radius:7px;background:#fff;color:#315f73;padding:8px 13px;font:600 12px 'DM Sans',sans-serif;cursor:pointer}.regulation-sector-filters button.active,.regulation-sector-filters button:hover{background:#29566d;color:#fff;border-color:#29566d}
 .nav-svg{width:18px;height:18px;display:block}
 .brand-mark img{width:22px;height:22px;display:block;object-fit:contain}.brand-legal-icon{width:24px;height:24px;display:block;color:#fff}
 .sidebar nav>.nav-item:nth-of-type(6) .nav-icon svg{display:none}.sidebar nav>.nav-item:nth-of-type(6) .nav-icon::before{content:'';display:inline-block;width:16px;height:18px;border:1.8px solid currentColor;border-radius:2px;background:linear-gradient(currentColor,currentColor) 3px 7px/9px 1px no-repeat,linear-gradient(currentColor,currentColor) 3px 11px/9px 1px no-repeat}

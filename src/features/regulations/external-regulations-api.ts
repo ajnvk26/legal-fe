@@ -1,4 +1,4 @@
-export type ExternalRegulation = { id: string; number: string | null; title: string; type: string | null; issued_at: string | null; status: string | null; source_name: string; source_url: string; synced_at: string | null }
+export type ExternalRegulation = { id: string; number: string | null; title: string; type: string | null; issued_at: string | null; status: string | null; sector: string | null; source_name: string; source_url: string; synced_at: string | null }
 const json = async (url: string, init?: RequestInit) => { const response = await fetch(url, { ...init, headers: { Accept: 'application/json', 'Content-Type': 'application/json', ...init?.headers } }); if (!response.ok) throw new Error('Sumber data eksternal gagal diproses.'); return response.json() }
 export async function getExternalRegulations(): Promise<ExternalRegulation[]> { return (await json('/api/v1/external-regulations')).data }
 export async function syncExternalRegulations(): Promise<{ imported: number; source: string; synced_at: string }> { return (await json('/api/v1/external-regulations/sync', { method: 'POST' })).data }

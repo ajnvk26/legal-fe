@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { DataTable } from '../../components/DataTable'
 import { dateSortValue } from './ProjectsTable'
 import { ContractChat } from './ContractChat'
-import { getUnreadCounts, subscribeChatActivity } from './chat-storage'
+import { getUnreadCounts, subscribeChatActivity, subscribeNewMessages } from './chat-storage'
 import { useSearchParams } from 'react-router-dom'
 
 type ProjectContract = {
@@ -91,7 +91,8 @@ export function ProjectContractsTable({ projectCode }: { projectCode: string }) 
     }
     void refresh()
     const unsubscribe = subscribeChatActivity(() => { void refresh() })
-    return () => { disposed = true; unsubscribe() }
+    const unsubscribeNew = subscribeNewMessages(message => { if (contracts.some(contract => contract.number === message.roomId) && message.senderId !== 'local-legal-admin') setUnreadCounts(current => ({ ...current, [message.roomId]: (current[message.roomId] ?? 0) + 1 })) })
+    return () => { disposed = true; unsubscribe(); unsubscribeNew() }
   }, [contracts])
 
   if (chatContract) return <ContractChat key={chatContract.number} number={chatContract.number} title={chatContract.title} onBack={closeChat} />

@@ -99,6 +99,7 @@ function App() {
   const chatUnreadTotal = Object.values(chatUnreadRooms).reduce((sum, count) => sum + count, 0)
   const projectUnread = Object.entries(chatUnreadRooms).filter(([room]) => !room.startsWith('non-proyek/') && !room.startsWith('legal-opinion/')).reduce((sum, [, count]) => sum + count, 0)
   const nonProjectUnread = Object.entries(chatUnreadRooms).filter(([room]) => room.startsWith('non-proyek/')).reduce((sum, [, count]) => sum + count, 0)
+  const unreadByProject = Object.entries(chatUnreadRooms).reduce<Record<string, number>>((result, [room, count]) => { const code = room.split('/')[0]; if (code.startsWith('PRJ-')) result[code] = (result[code] ?? 0) + count; return result }, {})
   const location = useLocation()
   const navigate = useNavigate()
   const isProjectRoute = location.pathname.startsWith('/kontrak/proyek')
@@ -202,7 +203,7 @@ function App() {
                 <strong>{projects.filter(project => project.status === 'Selesai').length}</strong>
               </article>
             </div>
-            <ProjectsTable data={projects} rowCount={projects.length} search={projectSearch} onSearchChange={setProjectSearch} onProjectClick={project => navigate(`/kontrak/proyek/${project.code}`)} />
+            <ProjectsTable data={projects} rowCount={projects.length} search={projectSearch} onSearchChange={setProjectSearch} unreadByProject={unreadByProject} onProjectClick={project => navigate(`/kontrak/proyek/${project.code}`)} />
           </> : active === 'Non-Proyek' ? <>
             <div className="page-title-row"><div><p className="eyebrow">KONTRAK / NON-PROYEK</p><h1>Kontrak Non-Proyek</h1></div><button className="primary-button" type="button" onClick={() => { setRequestSuccess(false); setRequestModalOpen(true) }}>+ Ajukan Kontrak</button></div>
             {requestSuccess && <p className="request-success" role="status">Pengajuan kontrak berhasil dicatat sebagai draft.</p>}

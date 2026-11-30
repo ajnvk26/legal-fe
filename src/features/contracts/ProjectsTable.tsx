@@ -18,6 +18,7 @@ type ProjectsTableProps = {
   search: string
   onSearchChange: (value: string) => void
   onProjectClick: (project: Project) => void
+  unreadByProject?: Record<string, number>
   onQueryChange?: (query: { pageIndex: number; pageSize: number; sorting: SortingState; search: string }) => void
 }
 
@@ -29,15 +30,17 @@ export function dateSortValue(value: string) {
   return Number(year) * 10000 + (months.indexOf(month) + 1) * 100 + Number(day)
 }
 
-const columns = [
+function getColumns(unreadByProject: Record<string, number>) {
+return [
   column.accessor('unit', { header: 'UNIT KERJA', enableSorting: true }),
-  column.accessor('name', { header: 'PROYEK', enableSorting: true, cell: info => <div className="project-table-name"><strong>{info.getValue()}</strong><span>{info.row.original.code}</span></div> }),
+  column.accessor('name', { header: 'PROYEK', enableSorting: true, cell: info => <div className="project-table-name"><strong>{info.getValue()}{(unreadByProject[info.row.original.code] ?? 0) > 0 && <span className="project-unread-badge">{unreadByProject[info.row.original.code] > 99 ? '99+' : unreadByProject[info.row.original.code]}</span>}</strong><span>{info.row.original.code}</span></div> }),
   column.accessor('start', { header: 'MULAI', enableSorting: true, sortingFn: (a, b) => dateSortValue(a.original.start) - dateSortValue(b.original.start) }),
   column.accessor('end', { header: 'SELESAI', enableSorting: true, sortingFn: (a, b) => dateSortValue(a.original.end) - dateSortValue(b.original.end) }),
   column.accessor('status', { header: 'STATUS PROYEK', enableSorting: true, cell: info => <span className={`badge ${info.getValue() === 'Berjalan' ? 'badge-warning' : 'badge-success'}`}>{info.getValue()}</span> }),
 ]
+}
 
-export function ProjectsTable({ data, search, onSearchChange, onQueryChange, onProjectClick }: ProjectsTableProps) {
+export function ProjectsTable({ data, search, onSearchChange, onQueryChange, onProjectClick, unreadByProject = {} }: ProjectsTableProps) {
   const [unit, setUnit] = useState('')
   const [year, setYear] = useState('')
   const units = [...new Set(data.map(project => project.unit))].sort((a, b) => a.localeCompare(b, 'id'))
@@ -62,6 +65,6 @@ export function ProjectsTable({ data, search, onSearchChange, onQueryChange, onP
       </label>
       {(unit || year) && <button type="button" onClick={() => { setUnit(''); setYear('') }}>Reset filter</button>}
     </div>
-    <DataTable columns={columns} data={filteredData} rowCount={filteredData.length} search={search} onSearchChange={onSearchChange} searchPlaceholder="Cari unit kerja atau proyek..." onQueryChange={onQueryChange} onRowClick={onProjectClick} emptyMessage="Tidak ada proyek yang sesuai dengan pencarian dan filter." />
+    <DataTable columns={getColumns(unreadByProject)} data={filteredData} rowCount={filteredData.length} search={search} onSearchChange={onSearchChange} searchPlaceholder="Cari unit kerja atau proyek..." onQueryChange={onQueryChange} onRowClick={onProjectClick} emptyMessage="Tidak ada proyek yang sesuai dengan pencarian dan filter." />
   </>
 }

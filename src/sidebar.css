@@ -5,7 +5,6 @@
 .sidebar.collapsed .brand>span:last-child,.sidebar.collapsed .nav-caption,.sidebar.collapsed .nav-label,.sidebar.collapsed .chevron,.sidebar.collapsed .subnav,.sidebar.collapsed .sidebar-footer>span:not(.avatar){display:none}
 .sidebar.collapsed .sidebar-toggle{align-self:center}
 .sidebar.collapsed .nav-item{justify-content:center;padding-left:8px;padding-right:8px}
-.sidebar nav>.subnav:last-child .subnav-item:last-child{font-size:0}.sidebar nav>.subnav:last-child .subnav-item:last-child::after{content:'SK';font-size:13px}
 .sidebar nav>.nav-item:nth-of-type(4) .nav-icon svg{display:none}.sidebar nav>.nav-item:nth-of-type(4) .nav-icon::before{content:'';display:inline-block;width:19px;height:19px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v16M5 20h14M3 7h18M5 7l-3 6a3 3 0 0 0 6 0L5 7ZM19 7l-3 6a3 3 0 0 0 6 0l-3-6Z'/%3E%3C/svg%3E") center/contain no-repeat}
 .sidebar.collapsed .sidebar-footer{justify-content:center}
 .table-actions{display:flex;gap:8px;justify-content:center}.table-action-button{border:1px solid #b8cbd3;border-radius:6px;padding:6px 9px;background:#fff;color:#174d62;font:600 12px 'DM Sans',sans-serif;cursor:pointer}.table-action-button:hover{background:#eaf2f4}.table-action-button.danger{border-color:#fecaca;color:#b91c1c}.table-action-button.danger:hover{background:#fef2f2}

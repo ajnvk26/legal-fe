@@ -110,7 +110,7 @@ function App() {
   useEffect(() => { void getLegalOpinions().then(setLegalOpinionTransactions).catch(error => showAppGrowl(error instanceof Error ? error.message : 'Legal opinion gagal dimuat.', 'error')) }, [])
   useEffect(() => { void getRegulations().then(setRegulations).catch(error => showAppGrowl(error instanceof Error ? error.message : 'Regulasi / SK gagal dimuat.', 'error')).finally(() => setRegulationLoading(false)) }, [])
   useEffect(() => { void getCompanySKs().then(setCompanySKs).catch(error => showAppGrowl(error instanceof Error ? error.message : 'SK gagal dimuat.', 'error')) }, [])
-  useEffect(() => { void getExternalRegulations().then(setExternalRegulations).catch(error => showAppGrowl(error instanceof Error ? error.message : 'Regulasi eksternal gagal dimuat.', 'error')).finally(() => setExternalRegulationLoading(false)) }, [])
+  useEffect(() => { void getExternalRegulations().then(setExternalRegulations).catch(() => showAppGrowl('Sumber data eksternal gagal diproses.', 'error')).finally(() => setExternalRegulationLoading(false)) }, [])
   const [requestModalOpen, setRequestModalOpen] = useState(false)
   const [requestSuccess, setRequestSuccess] = useState(false)
   const [permitFilter, setPermitFilter] = useState<'all' | '180' | '90' | 'overdue'>('all')

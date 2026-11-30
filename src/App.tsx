@@ -86,7 +86,9 @@ function App() {
       setChatUnreadRooms(current => ({ ...current, [message.roomId!]: (current[message.roomId!] ?? 0) + 1 }))
     }
     window.addEventListener('legal-chat-new-message', onMessage)
-    return () => window.removeEventListener('legal-chat-new-message', onMessage)
+    const onRead = (event: Event) => { const rooms = new Set((event as CustomEvent<{ rooms: string[] }>).detail.rooms); setChatUnreadRooms(current => Object.fromEntries(Object.entries(current).filter(([room]) => !rooms.has(room)))) }
+    window.addEventListener('legal-chat-read', onRead)
+    return () => { window.removeEventListener('legal-chat-new-message', onMessage); window.removeEventListener('legal-chat-read', onRead) }
   }, [])
   const chatUnreadTotal = Object.values(chatUnreadRooms).reduce((sum, count) => sum + count, 0)
   const projectUnread = Object.entries(chatUnreadRooms).filter(([room]) => !room.startsWith('non-proyek/') && !room.startsWith('legal-opinion/')).reduce((sum, [, count]) => sum + count, 0)

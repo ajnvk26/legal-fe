@@ -93,7 +93,7 @@ export async function markMessagesRead(messages: ContractMessage[]): Promise<voi
   for (let offset = 0; offset < ids.length; offset += 100) {
     await api('read', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ids: ids.slice(offset, offset + 100) }) })
   }
-  if (ids.length) notifyActivity()
+  if (ids.length) { notifyActivity(); window.dispatchEvent(new CustomEvent<{ rooms: string[] }>('legal-chat-read', { detail: { rooms: [...new Set(messages.filter(message => ids.includes(message.id)).map(message => message.roomId))] } })) }
 }
 
 const importing = new Map<string, Promise<void>>()

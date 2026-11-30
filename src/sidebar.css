@@ -10,6 +10,7 @@
 .sidebar.collapsed .sidebar-footer{justify-content:center}
 .table-actions{display:flex;gap:8px;justify-content:center}.table-action-button{border:1px solid #b8cbd3;border-radius:6px;padding:6px 9px;background:#fff;color:#174d62;font:600 12px 'DM Sans',sans-serif;cursor:pointer}.table-action-button:hover{background:#eaf2f4}.table-action-button.danger{border-color:#fecaca;color:#b91c1c}.table-action-button.danger:hover{background:#fef2f2}
 .sk-number-link{color:#2563eb;text-decoration:underline;text-underline-offset:2px;font-weight:600;cursor:pointer}
+.external-source-link{color:#2563eb;text-decoration:underline;text-underline-offset:2px;font-weight:600;white-space:nowrap}
 .nav-svg{width:18px;height:18px;display:block}
 .brand-mark img{width:22px;height:22px;display:block;object-fit:contain}.brand-legal-icon{width:24px;height:24px;display:block;color:#fff}
 .sidebar nav>.nav-item:nth-of-type(6) .nav-icon svg{display:none}.sidebar nav>.nav-item:nth-of-type(6) .nav-icon::before{content:'';display:inline-block;width:16px;height:18px;border:1.8px solid currentColor;border-radius:2px;background:linear-gradient(currentColor,currentColor) 3px 7px/9px 1px no-repeat,linear-gradient(currentColor,currentColor) 3px 11px/9px 1px no-repeat}

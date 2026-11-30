@@ -28,6 +28,8 @@ import { SKPage } from './features/sk/SKPage'
 import { getCompanySKs, type CompanySK } from './features/sk/sk-api'
 import { CalendarPage } from './features/calendar/CalendarPage'
 import { LegalOpinionDetail } from './features/legal-opinion/LegalOpinionDetail'
+import { ExternalRegulationsPage } from './features/regulations/ExternalRegulationsPage'
+import { getExternalRegulations, type ExternalRegulation } from './features/regulations/external-regulations-api'
 
 type Page = 'Calendar' | 'Dashboard' | 'Proyek' | 'Non-Proyek' | 'Legal Opinion' | 'Perizinan dan Legalitas' | 'SK' | 'Regulasi / SK' | 'Regulasi Eksternal' | 'Master Regulasi / SK' | 'Template Kontrak' | 'Kategori Kontrak' | 'Kategori LO'
 
@@ -102,10 +104,13 @@ function App() {
   const [regulations, setRegulations] = useState<Regulation[]>([])
   const [companySKs, setCompanySKs] = useState<CompanySK[]>([])
   const [regulationLoading, setRegulationLoading] = useState(true)
+  const [externalRegulations, setExternalRegulations] = useState<ExternalRegulation[]>([])
+  const [externalRegulationLoading, setExternalRegulationLoading] = useState(true)
   useEffect(() => { void getLegalOpinionCategories().then(setLegalOpinionCategories).catch(error => showAppGrowl(error instanceof Error ? error.message : 'Kategori LO gagal dimuat.', 'error')).finally(() => setCategoryLoading(false)) }, [])
   useEffect(() => { void getLegalOpinions().then(setLegalOpinionTransactions).catch(error => showAppGrowl(error instanceof Error ? error.message : 'Legal opinion gagal dimuat.', 'error')) }, [])
   useEffect(() => { void getRegulations().then(setRegulations).catch(error => showAppGrowl(error instanceof Error ? error.message : 'Regulasi / SK gagal dimuat.', 'error')).finally(() => setRegulationLoading(false)) }, [])
   useEffect(() => { void getCompanySKs().then(setCompanySKs).catch(error => showAppGrowl(error instanceof Error ? error.message : 'SK gagal dimuat.', 'error')) }, [])
+  useEffect(() => { void getExternalRegulations().then(setExternalRegulations).catch(error => showAppGrowl(error instanceof Error ? error.message : 'Regulasi eksternal gagal dimuat.', 'error')).finally(() => setExternalRegulationLoading(false)) }, [])
   const [requestModalOpen, setRequestModalOpen] = useState(false)
   const [requestSuccess, setRequestSuccess] = useState(false)
   const [permitFilter, setPermitFilter] = useState<'all' | '180' | '90' | 'overdue'>('all')
@@ -180,8 +185,8 @@ function App() {
               </article>
             </div>
             <NonProjectContractsTable data={nonProjectContracts} search={contractSearch} onSearchChange={setContractSearch} onContractClick={contract => navigate(`/kontrak/non-proyek/${contract.id}`)} />
-          </> : isSKRoute ? <SKPage rows={companySKs} onRowsChange={setCompanySKs} types={regulations} /> : active === 'Regulasi Eksternal' ? <><div className="page-title-row"><div><p className="eyebrow">LEGAL</p><h1>Regulasi Eksternal</h1></div></div><div className="panel"><p className="subheading">Daftar regulasi eksternal perusahaan.</p></div>
-          </> : active === 'Regulasi / SK' ? <><div className="page-title-row"><div><p className="eyebrow">LEGAL</p><h1>SK</h1></div></div><div className="panel"><p className="subheading">Daftar SK perusahaan.</p></div>
+          </> : isSKRoute ? <SKPage rows={companySKs} onRowsChange={setCompanySKs} types={regulations} /> : active === 'Regulasi Eksternal' ? <ExternalRegulationsPage rows={externalRegulations} onRowsChange={setExternalRegulations} loading={externalRegulationLoading} />
+           : active === 'Regulasi / SK' ? <><div className="page-title-row"><div><p className="eyebrow">LEGAL</p><h1>SK</h1></div></div><div className="panel"><p className="subheading">Daftar SK perusahaan.</p></div>
           </> : active === 'Legal Opinion' ? <>
             <div className="page-title-row"><div><p className="eyebrow">LEGAL</p><h1>Legal Opinion</h1></div><button className="primary-button" type="button" onClick={() => setLegalOpinionModalOpen(true)}>＋ Ajukan Legal Opinion</button></div>
             <div className="metric-grid legal-opinion-metrics"><article className="metric-card legal-breakdown-card"><div className="metric-top"><span>Jumlah Legal Opinion</span><span className="metric-icon blue">§</span></div><strong>{legalOpinionTransactions.length}</strong></article><article className="metric-card legal-breakdown-card"><div className="metric-top"><span>Prioritas</span><span className="metric-icon amber">!</span></div><div className="breakdown-list"><span><i className="breakdown-dot danger" />Tinggi <b>{legalOpinionTransactions.filter(item => item.priority === 'Tinggi').length}</b></span><span><i className="breakdown-dot warning" />Sedang <b>{legalOpinionTransactions.filter(item => item.priority === 'Sedang').length}</b></span><span><i className="breakdown-dot success" />Rendah <b>{legalOpinionTransactions.filter(item => item.priority === 'Rendah').length}</b></span></div></article><article className="metric-card legal-breakdown-card"><div className="metric-top"><span>Status</span><span className="metric-icon violet">●</span></div><div className="breakdown-list"><span><i className="breakdown-dot info" />Open <b>{legalOpinionTransactions.filter(item => item.status === 'Open').length}</b></span><span><i className="breakdown-dot warning" />Proses <b>{legalOpinionTransactions.filter(item => item.status === 'Proses').length}</b></span><span><i className="breakdown-dot success" />Selesai <b>{legalOpinionTransactions.filter(item => item.status === 'Selesai').length}</b></span></div></article></div>

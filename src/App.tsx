@@ -64,14 +64,20 @@ function App() {
   const [activePage, setActivePage] = useState<Page>('Dashboard')
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
+  const [notificationOpen, setNotificationOpen] = useState(false)
+  const [notifications, setNotifications] = useState([
+    { id: 1, title: 'Kontrak menunggu review', message: 'Review Kontrak Kerja Sama perlu ditindaklanjuti.', time: '5 menit lalu', unread: true },
+    { id: 2, title: 'Legal opinion baru', message: 'Permintaan legal opinion dari Divisi Operasional.', time: '1 jam lalu', unread: true },
+    { id: 3, title: 'Perizinan mendekati tenggat', message: 'Izin operasional akan berakhir dalam 30 hari.', time: 'Kemarin', unread: true },
+  ])
   useEffect(() => {
-    if (!profileOpen) return
-    const closeOnOutside = (event: MouseEvent) => { if (!(event.target as Element).closest('.profile-menu-wrap')) setProfileOpen(false) }
+    if (!profileOpen && !notificationOpen) return
+    const closeOnOutside = (event: MouseEvent) => { const target = event.target as Element; if (!target.closest('.profile-menu-wrap')) setProfileOpen(false); if (!target.closest('.notification-wrap')) setNotificationOpen(false) }
     const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') setProfileOpen(false) }
     document.addEventListener('mousedown', closeOnOutside)
     document.addEventListener('keydown', closeOnEscape)
     return () => { document.removeEventListener('mousedown', closeOnOutside); document.removeEventListener('keydown', closeOnEscape) }
-  }, [profileOpen])
+  }, [profileOpen, notificationOpen])
   const location = useLocation()
   const navigate = useNavigate()
   const isProjectRoute = location.pathname.startsWith('/kontrak/proyek')
@@ -157,7 +163,7 @@ function App() {
         </nav>
       </aside>
       <section className="workspace">
-        <header className="topbar"><div className="breadcrumb">Legal Management <span>/</span> {isContractPage ? <>Kontrak <span>/</span> {active}</> : isMasterPage ? <>Master <span>/</span> {active}</> : active}</div><div className="topbar-right"><span className="today">{formatUserDate()}</span><button className="icon-button" type="button" aria-label="Notifikasi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg></button><div className="profile-menu-wrap"><button className="icon-button" type="button" aria-label="Profil pengguna" aria-expanded={profileOpen} onClick={() => setProfileOpen(value => !value)}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 20c.7-3.2 3.2-5 7-5s6.3 1.8 7 5" /></svg></button>{profileOpen && <div className="profile-menu"><strong>Legal Admin</strong><small>Administrator</small><button type="button" onClick={() => { setProfileOpen(false); showAppGrowl('Sesi logout akan diproses setelah autentikasi diaktifkan.') }}>Log out</button></div>}</div></div></header>
+        <header className="topbar"><div className="breadcrumb">Legal Management <span>/</span> {isContractPage ? <>Kontrak <span>/</span> {active}</> : isMasterPage ? <>Master <span>/</span> {active}</> : active}</div><div className="topbar-right"><span className="today">{formatUserDate()}</span><div className="notification-wrap"><button className="icon-button notification-button" type="button" aria-label={`${notifications.filter(item => item.unread).length} notifikasi belum dibaca`} aria-expanded={notificationOpen} onClick={() => { setNotificationOpen(value => !value); setProfileOpen(false) }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg>{notifications.some(item => item.unread) && <span className="notification-badge">{notifications.filter(item => item.unread).length}</span>}</button>{notificationOpen && <div className="notification-menu"><div className="notification-menu-header"><strong>Notifikasi</strong><button type="button" onClick={() => setNotifications(items => items.map(item => ({ ...item, unread: false })))}>Tandai semua dibaca</button></div>{notifications.map(item => <button className={`notification-item ${item.unread ? 'unread' : ''}`} type="button" key={item.id} onClick={() => setNotifications(items => items.map(current => current.id === item.id ? { ...current, unread: false } : current))}><span className="notification-dot" /><span><strong>{item.title}</strong><small>{item.message}</small><em>{item.time}</em></span></button>)}</div>}</div><div className="profile-menu-wrap"><button className="icon-button" type="button" aria-label="Profil pengguna" aria-expanded={profileOpen} onClick={() => { setProfileOpen(value => !value); setNotificationOpen(false) }}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 20c.7-3.2 3.2-5 7-5s6.3 1.8 7 5" /></svg></button>{profileOpen && <div className="profile-menu"><strong>Legal Admin</strong><small>Administrator</small><button type="button" onClick={() => { setProfileOpen(false); showAppGrowl('Sesi logout akan diproses setelah autentikasi diaktifkan.') }}>Log out</button></div>}</div></div></header>
         <div className="page-content">
           {isCalendarRoute ? <CalendarPage /> : isLegalOpinionRoute && legalOpinionId ? selectedLegalOpinion ? <LegalOpinionDetail key={selectedLegalOpinion.id} opinion={selectedLegalOpinion} /> : <PageLoadingOverlay /> : isNonProjectRoute && nonProjectId ? selectedNonProject ? <NonProjectDetail key={selectedNonProject.id} contract={selectedNonProject} /> : <><h1>Kontrak tidak ditemukan</h1><Link to="/kontrak/non-proyek">Kembali ke daftar Non-Proyek</Link></> : isProjectRoute && projectCode ? selectedProject ? <ProjectDetail key={selectedProject.code} project={selectedProject} /> : <><h1>Proyek tidak ditemukan</h1><Link to="/kontrak/proyek">Kembali ke daftar proyek</Link></> : isPermitRoute && permitId ? permitLoading ? <PageLoadingOverlay /> : permitForDetail ? <PermitDetail key={permitForDetail.id} permit={permitForDetail} onStatusChanged={(id, status) => setPermitRows(rows => rows.map(row => row.id === id ? { ...row, status } : row))} /> : <><h1>Perizinan tidak ditemukan</h1><Link to="/perizinan">Kembali ke daftar Perizinan dan Legalitas</Link></> : active === 'Proyek' ? <>
             <div className="page-title-row"><div><p className="eyebrow">KONTRAK / PROYEK</p><h1>Kontrak Proyek</h1></div></div>

@@ -1,0 +1,8 @@
+.chat-growl-stack { position: fixed; top: 84px; right: 24px; z-index: 1000; display: flex; flex-direction: column; gap: 12px; width: min(360px, calc(100vw - 32px)); }
+.chat-growl { background: white; border: 1px solid #dce4e8; border-left: 4px solid #174d62; border-radius: 9px; box-shadow: 0 8px 30px #173b5026; padding: 15px 16px; }
+.chat-growl-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; font-size: 14px; }
+.chat-growl-top button { border: 0; background: transparent; font-size: 20px; line-height: 1; color: #64748b; cursor: pointer; }
+.chat-growl-room { font-size: 12px; color: #64748b; margin: 6px 0; }
+.chat-growl-preview { font-size: 14px; line-height: 1.6; margin: 8px 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.chat-growl-open { border: 0; background: transparent; padding: 6px 0; font-size: 13px; font-weight: 600; color: #174d62; cursor: pointer; }
+@media (max-width: 620px) { .chat-growl-stack { top: 68px; right: 16px; } }

@@ -1,0 +1,38 @@
+.app-modal { position: fixed; inset: 0; margin: auto; width: min(500px, calc(100vw - 32px)); max-height: calc(100dvh - 40px); overflow-y: auto; padding: 24px; border: 1px solid #dce4e8; border-radius: 12px; color: #263f4d; box-shadow: 0 24px 70px #173b5033; }
+.app-modal::backdrop { background: #0f253b80; }
+.app-modal-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
+.app-modal-header h2 { margin: 0; font-size: 18px; }
+.app-modal-header > button { border: 0; background: transparent; font-size: 24px; color: #64748b; cursor: pointer; }
+.app-modal p { font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
+.document-details-form { display: flex; flex-direction: column; gap: 14px; }
+.document-details-form label { display: flex; flex-direction: column; gap: 7px; font-size: 13px; font-weight: 600; }
+.document-details-form input { min-width: 0; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 7px; font: 14px 'DM Sans', sans-serif; color: #334155; }
+.contract-request-form { display: flex; flex-direction: column; gap: 14px; }
+.contract-request-form label { display: flex; flex-direction: column; gap: 7px; font-size: 13px; font-weight: 600; }
+.contract-request-form input, .contract-request-form textarea, .contract-request-form select { min-width: 0; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 7px; background: white; font: 14px 'DM Sans', sans-serif; color: #334155; }
+.contract-request-form textarea { resize: vertical; }
+.multi-select { position: relative; display: block; }
+.multi-select-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 7px; background: white; color: #334155; font: 14px 'DM Sans', sans-serif; text-align: left; cursor: pointer; }
+.multi-select-values { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.multi-select-placeholder { color: #64748b; }
+.multi-select-chip { display: inline-flex; align-items: center; gap: 5px; border-radius: 4px; padding: 3px 7px; background: #eaf2f4; color: #174d62; font-size: 12px; }
+.multi-select-chip span { font-size: 15px; line-height: 1; }
+.multi-select-menu { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); display: flex; flex-direction: column; gap: 4px; padding: 8px; border: 1px solid #cbd5e1; border-radius: 7px; background: white; box-shadow: 0 10px 25px #173b5026; }
+.multi-select-option { display: flex !important; flex-direction: row !important; align-items: center; justify-content: space-between; border: 0; background: white; width: 100%; gap: 8px !important; padding: 8px; color: #334155; font: 400 13px 'DM Sans', sans-serif; text-align: left; cursor: pointer; }
+.multi-select-option:hover { background: #f1f5f9; }
+.multi-select-option.selected { color: #174d62; background: #f1f7f8; font-weight: 600; }
+.evidence-field{display:flex;flex-direction:column;gap:7px}.form-label{font-size:13px;font-weight:600}.evidence-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid #e2e8f0;border-radius:6px;color:#334155;font-size:12px}.evidence-row button{border:0;background:none;color:#b91c1c;font-size:12px;cursor:pointer}.evidence-add{display:inline-flex!important;align-self:flex-start!important;flex-direction:row!important;padding:8px 11px;border:1px dashed #94a3b8;border-radius:6px;color:#174d62;font-size:12px!important;cursor:pointer}.evidence-add input{display:none}
+.contract-request-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.request-success { padding: 12px 14px; border: 1px solid #86efac; border-radius: 7px; background: #f0fdf4; color: #166534; font-size: 13px; }
+@media (max-width: 620px) { .contract-request-grid { grid-template-columns: 1fr; } }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.modal-actions button { border: 1px solid #cbd5e1; border-radius: 7px; padding: 10px 16px; font-size: 13px; font-weight: 600; background: white; color: #174d62; cursor: pointer; }
+.modal-actions .primary-button { background: #174d62; color: white; border-color: #174d62; }
+.modal-actions .danger-button { background: #dc2626; color: white; border-color: #dc2626; }
+.app-modal button:disabled { opacity: .5; cursor: default; }
+.app-modal .modal-error { color: #991b1b; }
+.upload-progress { margin-top: 12px; position: relative; height: 28px; border: 1px solid #cbd5e1; border-radius: 7px; overflow: hidden; background: #f8fafc; }
+.upload-progress div { height: 100%; background: #29566d; transition: width .2s ease; }
+.upload-progress span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #173b50; font-size: 12px; font-weight: 600; }
+.selected-file-name{display:block;margin:5px 0;color:#315f73;font-size:12px;font-weight:600}
+.upload-progress div{background:#16a34a!important}

@@ -1,0 +1,102 @@
+:root {
+  --badge-success-background: #bbf7d0;
+  --badge-success-text: #166534;
+  --badge-warning-background: #fde68a;
+  --badge-warning-text: #854d0e;
+  --badge-info-background: #bfdbfe;
+  --badge-info-text: #1e40af;
+  --badge-danger-background: #fecaca;
+  --badge-danger-text: #991b1b;
+  --badge-orange-background: #fed7aa;
+  --badge-orange-text: #9a3412;
+  --badge-purple-background: #ddd6fe;
+  --badge-purple-text: #5b21b6;
+  --badge-cyan-background: #a5f3fc;
+  --badge-cyan-text: #155e75;
+  --badge-neutral-background: #e2e8f0;
+  --badge-neutral-text: #475569;
+}
+
+.unread-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  min-height: 22px;
+  padding: 2px 6px;
+  margin-left: 8px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  vertical-align: middle;
+}
+
+.pill,
+.type-chip,
+.status-chip,
+.project-status,
+.badge {
+  font-weight: 600;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 5px 8px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.badge-success,
+.project-status.completed,
+.status-chip.aktif {
+  background: var(--badge-success-background);
+  color: var(--badge-success-text);
+}
+
+.badge-warning,
+.project-status.running,
+.pill.reminder,
+.status-chip.menunggu-approval {
+  background: var(--badge-warning-background);
+  color: var(--badge-warning-text);
+}
+
+.badge-info,
+.status-chip.review-internal {
+  background: var(--badge-info-background);
+  color: var(--badge-info-text);
+}
+
+.badge-danger,
+.pill.urgent {
+  background: var(--badge-danger-background);
+  color: var(--badge-danger-text);
+}
+
+.badge-orange {
+  background: var(--badge-orange-background);
+  color: var(--badge-orange-text);
+}
+
+.badge-purple,
+.pill.progress {
+  background: var(--badge-purple-background);
+  color: var(--badge-purple-text);
+}
+
+.badge-neutral,
+.type-chip,
+.status-chip.draft {
+  background: var(--badge-neutral-background);
+  color: var(--badge-neutral-text);
+}
+
+.badge-cyan {
+  background: var(--badge-cyan-background);
+  color: var(--badge-cyan-text);
+}

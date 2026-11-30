@@ -1,0 +1,43 @@
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.project-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.project-filters select {
+  min-width: 180px;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid #dce4e8;
+  border-radius: 7px;
+  background: white;
+  color: #334d59;
+  font: 14px 'DM Sans', sans-serif;
+}
+
+.project-filters button {
+  height: 38px;
+  border: 0;
+  background: transparent;
+  color: #174d62;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+@media (max-width: 620px) {
+  .project-filters label,
+  .project-filters select {
+    width: 100%;
+  }
+}

@@ -1,0 +1,29 @@
+.permit-metrics { margin-bottom: 24px; }
+.permit-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 22px; margin-bottom: 24px; background: white; border: 1px solid #e7edef; border-radius: 9px; }
+.permit-summary dt { color: #73838b; font-size: 12px; }
+.permit-summary dd { margin: 8px 0 0; font-size: 14px; font-weight: 600; }
+.permit-status-select { padding: 8px 10px; border: 1px solid #b8cbd3; border-radius: 7px; color: #174d62; background: white; font: 600 13px 'DM Sans', sans-serif; }
+.permit-detail-actions { display: flex; align-items: center; gap: 14px; }
+.permit-history { padding-bottom: 10px; }
+.permit-history-list article { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 15px 0; border-top: 1px solid #eef1f2; }
+.permit-history-list article { cursor: pointer; }
+.permit-history-list article:hover { background: #f8fafc; }
+.permit-history-list strong, .permit-history-list small { display: block; }
+.permit-history-title { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+.permit-history-title span { color: #73838b; font-size: 14px; }
+.permit-history-info small { margin-top: 6px; }
+.permit-history-actions { display: flex; align-items: center; gap: 10px; }
+.permit-history-view { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 1px solid #b8cbd3; border-radius: 7px; color: #174d62; background: #eaf2f4; }
+.current-permit-document { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 10px 12px; border-radius: 7px; background: #f8fafc; color: #64748b; font-size: 13px; }
+.permit-history-list strong { font-size: 14px; }
+.permit-history-list small { margin-top: 5px; color: #7b8a92; font-size: 12px; }
+.permit-document-view { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin: 0 auto; border: 1px solid #b8cbd3; border-radius: 7px; color: #174d62; background: #eaf2f4; }
+.permit-document-view:hover { background: #dcebf0; }
+.permit-renew-button { border: 1px solid #174d62; border-radius: 7px; padding: 8px 10px; background: #174d62; color: white; font: 600 12px 'DM Sans', sans-serif; cursor: pointer; white-space: nowrap; }
+.permit-renew-button:hover { background: #123e4f; }
+.metric-card-button { width: 100%; border: 1px solid #e9eef0; text-align: left; cursor: pointer; font: inherit; }
+.metric-card-button:hover, .metric-card-button.selected { border-color: #8fb4c1; box-shadow: 0 0 0 2px #dcebf0; }
+.metric-icon.orange { background: #ffedd5; color: #c2410c; }
+.metric-icon.red { background: #fee2e2; color: #b91c1c; }
+@media (max-width: 900px) { .permit-summary { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) { .permit-summary { grid-template-columns: 1fr; } }

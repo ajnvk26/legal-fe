@@ -1,0 +1,1 @@
+export function PageLoadingOverlay({ label = 'Memuat Data' }: { label?: string }) { return <div className="page-loading-overlay" role="status" aria-label={label}><div className="page-loading-spinner" /><span>{label}</span></div> }

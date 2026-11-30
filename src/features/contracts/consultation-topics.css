@@ -1,0 +1,11 @@
+.consultation-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }
+.consultation-toolbar h2 { margin: 0; font-size: 16px; }
+.consultation-toolbar .primary-button { font-size: 13px; }
+.consultation-topic-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; padding: 20px; background: white; border: 1px solid #dce4e8; border-radius: 9px; }
+.consultation-topic-form label { font-size: 13px; font-weight: 600; }
+.consultation-topic-form input { padding: 12px; border: 1px solid #dce4e8; border-radius: 7px; font: 14px 'DM Sans', sans-serif; }
+.consultation-topic-form > div { display: flex; justify-content: flex-end; gap: 10px; }
+.consultation-topic-form .primary-button { font-size: 13px; }
+.consultation-cancel, .consultation-error button { border: 1px solid #dce4e8; padding: 10px 14px; border-radius: 7px; background: white; color: #174d62; cursor: pointer; }
+.consultation-topic-form button:disabled { opacity: .5; cursor: default; }
+.consultation-topic-form p, .consultation-error { color: #991b1b; font-size: 13px; }

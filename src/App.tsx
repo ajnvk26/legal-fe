@@ -131,15 +131,15 @@ function App() {
       <AppGrowl />
       <aside className={`sidebar ${sidebarCollapsed ? 'collapsed' : ''}`}>
         <Link className="brand" to="/" aria-label="Legal Desk"><span className="brand-mark"><img src="/legal-scale.svg" alt="Legal" /></span><span>Legal<span className="brand-light"> Desk</span></span></Link>
-        <button className="sidebar-toggle" type="button" onClick={() => setSidebarCollapsed(value => !value)} aria-label={sidebarCollapsed ? 'Perbesar sidebar' : 'Minimize sidebar'}>{sidebarCollapsed ? 'â€º' : 'â€¹'}</button>
+        <button className="sidebar-toggle" type="button" onClick={() => setSidebarCollapsed(value => !value)} aria-label={sidebarCollapsed ? 'Perbesar sidebar' : 'Minimize sidebar'}>{sidebarCollapsed ? '>' : '<'}</button>
         <p className="nav-caption">MENU UTAMA</p>
         <nav aria-label="Navigasi utama">
           {navigation.slice(0, 2).map(item => <button className={`nav-item ${active === item.label ? 'active' : ''}`} key={item.label} onClick={() => setActive(item.label)} type="button"><span className="nav-icon"><NavIcon name={item.icon} /></span><span className="nav-label">{item.label}</span></button>)}
-          <button className={`nav-item ${isContractPage ? 'active' : ''}`} onClick={() => setContractsExpanded(value => !value)} type="button" aria-expanded={contractsExpanded}><span className="nav-icon"><NavIcon name="K" /></span><span className="nav-label">Kontrak</span><span className={`chevron ${contractsExpanded ? 'open' : ''}`}>âŒ„</span></button>
+          <button className={`nav-item ${isContractPage ? 'active' : ''}`} onClick={() => setContractsExpanded(value => !value)} type="button" aria-expanded={contractsExpanded}><span className="nav-icon"><NavIcon name="K" /></span><span className="nav-label">Kontrak</span><span className={`chevron ${contractsExpanded ? 'open' : ''}`}>v</span></button>
           {contractsExpanded && <div className="subnav"><button className={`subnav-item ${active === 'Proyek' ? 'selected' : ''}`} onClick={() => setActive('Proyek')} type="button"><span className="subnav-dot" />Proyek</button><button className={`subnav-item ${active === 'Non-Proyek' ? 'selected' : ''}`} onClick={() => setActive('Non-Proyek')} type="button"><span className="subnav-dot" />Non-Proyek</button></div>}
           {navigation.slice(2).map(item => <button className={`nav-item ${active === item.label ? 'active' : ''} ${item.label === 'Regulasi / SK' ? 'regulation-nav' : ''}`} key={item.label} onClick={() => setActive(item.label)} type="button"><span className="nav-icon"><NavIcon name={item.icon} /></span><span className="nav-label">{item.label}</span></button>)}
           <button className={`nav-item ${isMasterPage ? 'active' : ''}`} onClick={() => setMasterExpanded(value => !value)} type="button" aria-expanded={masterExpanded}>
-            <span className="nav-icon"><NavIcon name="M" /></span><span className="nav-label">Master</span><span className={`chevron ${masterExpanded ? 'open' : ''}`}>âŒ„</span>
+            <span className="nav-icon"><NavIcon name="M" /></span><span className="nav-label">Master</span><span className={`chevron ${masterExpanded ? 'open' : ''}`}>v</span>
           </button>
           {masterExpanded && <div className="subnav">
             <button className={`subnav-item ${active === 'Template Kontrak' ? 'selected' : ''}`} onClick={() => setActive('Template Kontrak')} type="button"><span className="subnav-dot" />Template Kontrak</button>
